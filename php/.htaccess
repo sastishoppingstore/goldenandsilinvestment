@@ -1,0 +1,17 @@
+Options -Indexes
+RewriteEngine On
+
+# Redirect to login if not authenticated (handled in PHP)
+# Block direct access to includes and api internals
+RewriteRule ^includes/ - [F,L]
+
+# Remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>

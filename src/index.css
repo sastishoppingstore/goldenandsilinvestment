@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 60% 96%;
+    --foreground: 25 40% 20%;
+    --card: 38 55% 93%;
+    --card-foreground: 25 40% 20%;
+    --popover: 38 55% 93%;
+    --popover-foreground: 25 40% 20%;
+    --primary: 30 90% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 50% 88%;
+    --secondary-foreground: 25 40% 20%;
+    --muted: 38 50% 88%;
+    --muted-foreground: 25 25% 45%;
+    --accent: 45 85% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 35 40% 80%;
+    --input: 35 40% 80%;
+    --ring: 30 90% 50%;
+    --radius: 0.75rem;
+    --sidebar-background: 40 60% 96%;
+    --sidebar-foreground: 25 40% 20%;
+    --sidebar-primary: 30 90% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 38 50% 88%;
+    --sidebar-accent-foreground: 25 40% 20%;
+    --sidebar-border: 35 40% 80%;
+    --sidebar-ring: 30 90% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: #fdf6ec;
+    min-height: 100vh;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f5e6d0;
+}
+::-webkit-scrollbar-thumb {
+  background: #e8820080;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e88200bb;
+}
+
+/* Range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-track {
+  background: #D4AF3720;
+  height: 6px;
+  border-radius: 3px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(135deg, #D4AF37, #C9A84C);
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  margin-top: -5px;
+  border: 2px solid #1a1a2e;
+  box-shadow: 0 0 8px rgba(212,175,55,0.4);
+}
